@@ -15,19 +15,19 @@ DBMS : 데이터 베이스를 효율적으로 관리하는 소프트웨어
 
     DBMS가 필요한 이유  
 
-    - 생산성 : 생산성 향상의 도모. 데이터 검색, 추가, 삭제, 갱신과 같은 처리는 어떤 시스템에서든 이루어짐. 시스템 구축시 기본 기능부터 구현하는것이 비용 효율적
+    생산성 : 생산성 향상의 도모. 데이터 검색, 추가, 삭제, 갱신과 같은 처리는 어떤 시스템에서든 이루어짐. 시스템 구축시 기본 기능부터 구현하는것이 비용 효율적
 
-    - 기능성 : 데이터베이스를 다루는 기능 제공. 복수유저 요청에 응답. 데이터 저장 및 검색, 관리, 확장
+    기능성 : 데이터베이스를 다루는 기능 제공. 복수유저 요청에 응답. 데이터 저장 및 검색, 관리, 확장
 
-    - 신뢰성 : 많은 요청에 대응 여러 하드웨어로 구성하여 신뢰성, 성능 향상(클러스터구성, 부하 분산) import, export가능, 간단한 백업 기능
+    신뢰성 : 많은 요청에 대응 여러 하드웨어로 구성하여 신뢰성, 성능 향상(클러스터구성, 부하 분산) import, export가능, 간단한 백업 기능
 
 데이터베이스를 조작하는 언어 SQL : DBMS와 대화에 필요한 것(RDBMS의 경우)
 
-    - DML : Data Manipulation Language. 데이터의 추가 삭제 갱신 등 SQL의 가장 기본 명령어 셋 // SELECT INSERT DELETE UPDATE
+    DML : Data Manipulation Language. 데이터의 추가 삭제 갱신 등 SQL의 가장 기본 명령어 셋 // SELECT INSERT DELETE UPDATE
 
-    - DDL : Data Definition Language. 데이터베이스 객체를 생성,삭제하는 명령어. 스키마정의 및 조작. Auto Commint // CREATE ALTER DROP RENAME COMMENT TRUNCATE 
+    DDL : Data Definition Language. 데이터베이스 객체를 생성,삭제하는 명령어. 스키마정의 및 조작. Auto Commint // CREATE ALTER DROP RENAME COMMENT TRUNCATE 
 
-    - DCL : Data Control Language. 데이터제어 명령어(접근권한,transaction) // GRANT REVOKE COMMIT ROLLBACK
+    DCL : Data Control Language. 데이터제어 명령어(접근권한,transaction) // GRANT REVOKE COMMIT ROLLBACK
 
 ## 2강 다양한 데이터베이스
 1. 데이터베이스 종류
@@ -69,3 +69,10 @@ SQLite : 임베디드 시스템에 자주 쓰이는 작은 RDBMS
 표준 SQL의 외부결합 : LEFT JOIN
 
 ## 3강 데이터베이스 서버
+
+데이터베이스를 네트워크로 연결된 서버라는 관점에서!
+
+1. 클라이언트 / 서버 모델
+
+사용자의 조작에 따라 요청을 전달하는 'client'와 요청을 처리하는 'server'로 소프트웨어로 나누고 복수의 컴퓨터 상에서 하나의 모델을 구현하는 시스템
+
