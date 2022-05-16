@@ -28,3 +28,44 @@ DBMS : 데이터 베이스를 효율적으로 관리하는 소프트웨어
     - DDL : Data Definition Language. 데이터베이스 객체를 생성,삭제하는 명령어. 스키마정의 및 조작. Auto Commint // CREATE ALTER DROP RENAME COMMENT TRUNCATE 
 
     - DCL : Data Control Language. 데이터제어 명령어(접근권한,transaction) // GRANT REVOKE COMMIT ROLLBACK
+
+## 2강 다양한 데이터베이스
+1. 데이터베이스 종류
+
+계층형 데이터베이스 : 역사가 오래된 DBMS. 폴더, 파일등의 계층구조로 데이터 저장. ex)하드, DVD 파일시스템. 현재는 많이 채택되지 않음
+
+관계형 데이터베이스 : 행과 열이 가지는 표 형식 데이터(2차원 데이터. 엑셀시트) 저장. 
+
+객체지향 데이터베이스 : 가능하면 객체 그대로를 데이터베이스에 저장하는것
+
+XML 데이터베이스 : HTML과 흡사한 XML형식으로 데이터 저장. SQL 사용불가. XQuery사용.
+
+키-밸류 스토어(KVS) : 키와 그 대응값인 벨류를 저장(연상배열(딕셔너리구조), 해시테이블). 열지향 데이터베이스.
+
+2. RDBMS 사용 시스템
+
+현재 모든 산업 분야에서 DB가 쓰이는중. 휴대폰에도 RDBMS 내장. 
+
+3. 데이터베이스 제품
+
+ORACLE : 제일 많이 쓰임. 사실상 표준 SQL
+
+DB2 : IBM 컴퓨터에서만 구동가능 했었음.
+
+SQL Server : MS가 개발. 윈도우 플랫폼에서만 동작
+
+PostgreSQL : 오픈소스. 무료 소프트웨어. 실험적 기능 포함. 독특
+
+MySQL : 오픈소스. 이책의 학습 예제
+
+SQLite : 임베디드 시스템에 자주 쓰이는 작은 RDBMS
+
+4. SQL의 방언과 표준화
+
+키워드 생략사례. DELETE 명령어에서 FROM을 생략해도 동작하는지 안하는지 등등
+
+외부결합 사례. Oracle은 (+) 연산자를 통해 조건지정. SQL Server는 *=
+
+표준 SQL의 외부결합 : LEFT JOIN
+
+## 3강 데이터베이스 서버
