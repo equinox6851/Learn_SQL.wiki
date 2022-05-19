@@ -265,3 +265,57 @@ OCTET_LENGTH 함수는 열의 길이를 바이트 단위로 계산해서 돌려�
 - INTERVAL 9 HOUR
 
 TIMEDIFF() : 두 날짜 사이에 얼마나 차이가 발생하는지 
+
+## 15강 CASE 문으로 데이터 변환하기
+
+SYNTAX - CASE WHEN 조건식1 THEN 식1 WHEN 조건식2 THEN 식2 ELSE 식3 END
+
+임의 조건에 따라 독자적인 변환 처리를 지정해 데이터를 변환하고 싶은 경우
+
+### 1. CASE문
+
+예를 들어 NULL을 0으로 계산하고 싶은 경우 CASE 연산을 사용하면 쉬움
+
+WHEN 절 : 참과 거짓을 반환하는 조건식을 기술
+
+참이 되는 경우 THEN 절에 기술한 식이 처리됨
+
+그 어떤 조건도 만족하지 못할시에는 ELSE 절의 식이 처리됨. ELSE 절은 생략 가능
+
+ex) NULL이면 0반환
+
+CASE WHEN columnA IS NULL THEN 0 ELSE columnA END
+
+    COALESCE(columnA, 0)도 같은 결과 값을 가짐
+
+### 2. 또 하나의 CASE 문
+
+숫자를 문자화 하는것 : 디코드
+
+수치화 하는것 : 인코드
+
+ex) CASE WHEN a=1 THEN '남자' WHEN a=2 THEN '여자'  -> Oracle에는 DECODE 함수가 따로 존재함
+
+### 3. CASE를 사용할 경우 주의사항
+
+ELSE는 생략이 가능하지만 NULL값 데이터가 들어올 수도 있기때문에 생략하지 말고 지정하는 것이 나음
+
+WHEN에 NULL 지정하기 
+
+    WHEN은 기본적으로 = 연산자로 비교를 하기때문에 NULL은 해당 연산이 불가능함
+
+    NULL인지 아닌지 알기 위해서는 = 연산자가 아닌 IS NULL을 사용하자
+
+    단순 CASE 문으로는 NULL값을 비교할 수 없음
+
+DECODE NVL 
+
+    Oracle에는 DECODE 함수가 내장되어 있음
+
+    CASE 문과 같은 용도로 사용
+
+    단 다른 DBMS에서는 사용이 불가능
+
+    NVL, ISNULL도 각 DB마다 되는데가 있고 안되는데가 있음
+
+    -> 표준 SQL인 COALESCE를 사용하자
