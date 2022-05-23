@@ -163,3 +163,113 @@ GROUP BY 지정해도 정렬 가능
 SQL의 WHERE구에서 주로 사용
 
 ### 1. DELETE의 WHERE구에서 서브쿼리 사용하기 
+
+어떤 조건 속에서 행을 삭제하려고 한다면 -> SELECT 돌려서 해당 조건의 행을 먼저 찾을거임
+
+이때 SELECT와 DELETE를 적절하게 결합한 것이 바로 서브쿼리
+
+### 2. 스칼라 값
+
+- 서브쿼리 패턴
+
+    1) 하나의 값을 반환하는 패턴
+
+        SELECT MIN(a) FROM sample54;
+
+    2) 복수의 행이 반환되지만 열은 하나인 패턴
+
+        SELECT no FROM sample54;
+
+    3) 하나의 행이 반환되지만 열이 복수인 패턴
+
+        SELECT MIN(a), MAX(no) FROM sample54;
+
+    4) 복수의 행, 복수의 열이 반환되는
+
+        SELECT no, a FROM sample54;
+
+    SELECT 명령이 하나의 값만 반환하는 것을 '스칼라 값을 반환한다'고 한다
+
+= 연산자를 사용하여 비교할 경우에는 스칼라 값끼리 비교할 필요가 있다
+
+### 3. SELECT 구에서 서브쿼리 사용하기
+
+문법적으로 서브쿼리는 하나의 항목으로 취급됨
+
+서브쿼리 사용시 스칼라 서브쿼리로 되어있는지 확인이 필요함 -> 여러행이 RETURN될 경우 에러가 뜸
+
+" SQL Error [1242] [21000]: Subquery returns more than 1 row "
+
+MySQL 사용시 
+
+    SELECT (SELECT COUNT(*) FROM sample51) AS sq1, (SELECT COUNT(*) FROM sample52) AS sq2
+
+Oracle 사용시
+
+    SELECT (SELECT COUNT(*) FROM sample51) AS sq1, (SELECT COUNT(*) FROM sample52) AS sq2 FROM DUAL
+
+### 4. SET구에서 서브쿼리 사용하기
+
+스칼라 값으로 반환하도록 스칼라 서브쿼리를 사용할 필요가 있음
+
+실제로 별로 사용되지 않음
+
+### 5. FROM 구에서 서브쿼리 사용하기
+
+SELECT나 SET 구에서는 스칼라 서브쿼리를 지정해야 하지만 FROM구에 기술할 경우에는 스칼라 값을 반환하지 않아도 됨
+
+물론 스칼라여도 상관 없음 
+
+    SYNTAX - SELECT * FROM (SELECT * FROM sample54) sq;
+
+이를 네스티드(nested), 중첩구조, 내표구조라고 부름
+
+각 테이블에도 AS로 키워드 지정가능(Oracle은 AS 지정시 오류)
+
+중첩구조는 몇단계든 상관없음
+
+### 6. INSERT 명령과 서브쿼리  
+
+VALUES 구의 서브쿼리 이용시 자료형이 일치해야함
+
+    SYNTAX - INSERT INTO sample54 SELECT 1,2;
+
+## 24강 상관 서브쿼리
+
+    SYNTAX - EXISTS (SELECT 명령)
+
+EXISTS 술어 사용시 서브쿼리가 반환하는 결과값이 있는지 조사할 수 있음
+
+반드시 스칼라값만 반환해야하는 이유는 없음
+
+### 1. EXISTS
+
+서브쿼리를 사용해 검색할 때 '데이터가 존재하는지 아닌지' 판별하기 위한 조건을 지정할 수 있음
+
+EXISTS 술어에 서브쿼리를 지정하면 서브쿼리가 행을 반환할 경우에 참을 돌려줌
+
+한줄이라고 그 이상이라도 참이 됨
+
+반환되는 경우가 없는 경우에는 거짓이 됨
+
+### 2. NOT EXISTS
+
+없음의 경우 행이 존재하지 않는 상태가 참이되므로 이때는 NOT EXISTS 사용
+
+### 3. 상관 서브쿼리 
+
+열의 이름이 같다면은 어떤 테이블의 열인지 명시해줘야함 
+
+A.id = B.id 이거 안해주면 " Column 'created_at' in field list is ambiguous " 에러 발생함
+
+### 4. IN 
+
+스칼라끼리 비교는 = 연산자 사용
+
+집합과 비교 할 시에는 IN 연산자 사용
+
+포함되지 않는 경우 NOT IN 연산자 사용
+
+IN은 NULL값이 있더라도 무시하지 않음 NULL = NULL 연산도 불가
+
+IS NULL 연산이 필요함
