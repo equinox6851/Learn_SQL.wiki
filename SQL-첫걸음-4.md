@@ -300,3 +300,8 @@ FROM 구에 기술된 서브쿼리에 이름을 붙이고 DB객체화해서 쓰�
     함수에 인수(parameter) 지정이 가능하기 때문에 인수 값에 따라 WHERE 조건을 붙여 결괏값을 바꿀 수 있음
 
     
+![image](https://user-images.githubusercontent.com/98438197/168514384-d01fa651-bad1-4928-9273-b4467c355e0e.png)
+
+공부한 책 : SQL 첫걸음. 아사이 아츠시 지음. 한빛미디어
+
+링크 : https://search.kyobobook.co.kr/web/search?vPstrKeyWord=SQL%2520%25EC%25B2%25AB%25EA%25B1%25B8%25EC%259D%258C&orderClick=LAG
